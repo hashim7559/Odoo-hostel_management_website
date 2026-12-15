@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <data>
+       <template id="student_registration" name="Student Registration">
+           <t t-call="website.layout">
+<!--               <div id="wrap" class="oe_structure">-->
+                   <section class="container py-5">
+                   <div class="container p-5 my-5 border">
+                       <form action="/student_registration/submit" method="POST">
+                       <div class="row">
+                           <div class="form-group col-12">
+                               <div class="row">
+                                   <label class="col-form-label col-sm-auto" style="width: 200px;" for="name">
+                                       Name<span class="text-danger"> *</span>
+                                   </label>
+                                       <input id="name" type="text" class="form-control w-25" name="name" required="1"/>
+
+                               </div>
+                           </div>
+                           <br/><br/>
+                           <div class="form-group col-12">
+                               <div class="row">
+                                   <label class="col-form-label col-sm-auto" style="width: 200px;" for="email">
+                                       Email<span class="text-danger"> *</span>
+                                   </label>
+
+                                       <input id="email" type="text" class="form-control w-25" name="email" required="1"/>
+
+                               </div>
+                           </div>
+                           <br/><br/>
+                           <div class="form-group col-12">
+                               <div class="row">
+                                   <label class="col-form-label col-sm-auto" style="width: 200px;" for="rooms">
+                                       Rooms
+                                   </label>
+                                       <select id="rooms"  class="form-control w-25" name="rooms" required="1">
+                                           <t t-foreach="rooms" t-as="room">
+                                               <option><t t-out="room.room_number"/> </option>
+                                           </t>
+                                       </select>
+                               </div>
+                           </div>
+                           <br/><br/>
+
+
+                           <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                           <div class="d-grid">
+                               <button type="submit" class="btn btn-outline-primary w-25">Submit</button>
+                           </div>
+                       </div>
+
+                       </form>
+
+                   </div>
+                   </section>
+<!--               </div>-->
+           </t>
+       </template>
+
+       <template id="thankyou_pge" name="Thank you">
+            <t t-call="website.layout">
+                Thank you!
+                <div class="col-12 text-center mt-5">
+                    <h1>Thank you for chose us.</h1>
+                </div>
+            </t>
+       </template>
+       <!-- Menu Item to link to our new page -->
+       <record id="hello_page_menu" model="website.menu">
+           <field name="name">Hostel Room</field>
+           <field name="url">/student_registration</field>
+           <field name="parent_id" ref="website.main_menu"/>
+           <field name="sequence" type="int">99</field>
+       </record>
+   </data>
+</odoo>
