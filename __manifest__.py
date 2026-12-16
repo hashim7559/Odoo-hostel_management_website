@@ -8,6 +8,11 @@
     'data': [
         # 'security/ir.access.csv',
         'views/templates.xml',
-    ]
+    ],
+    'assets': {
+        'web.assets_frontend': [
+            'hostel_management_website/static/src/js/website.js',
 
+        ],
+    }
 }
