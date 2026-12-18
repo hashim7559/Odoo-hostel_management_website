@@ -5,7 +5,8 @@
 
        <template id="student_registration" name="Student Registration">
            <t t-call="website.layout">
-                   <div class="container p-5 my-5 border    ">
+               <div id="wrap" class="oe_structure">
+                   <div class="container p-5 my-5 border">
                        <div class="row">
                            <div class="col-12 col-lg-6 order-lg-0" style="order: 1;">
                                 <h1 class="h2-fs">Student Registration</h1>
@@ -60,6 +61,7 @@
                                                </t>
                                            </select>
                                            </div>
+                                           <div id="wrap" class="oe_structure"></div>
                                        </div>
                                    </div>
                                    <br/>
@@ -95,15 +97,22 @@
                                            <button type="submit" class="btn btn-outline-primary ">Submit</button>
                                        </div>
                                    </div>
+                                   <div id="wrap" class="oe_structure"></div>
+
 
                                </form>
                            </div>
                            <div class="col-12 col-lg-5 offset-lg-1 pt0 pb32 order-lg-0" style="order: 0;">
-                                <img src="/hostel_management_website/static/hostel-management-layout.png" class="img img-fluid rounded" alt="" loading="lazy" style=""/>
+<!--                                <img src="/hostel_management_website/static/hostel-management-layout.png" class="img img-fluid rounded" alt="" loading="lazy" style=""/>-->
+                                   <div id="wrap" class="oe_structure"></div>
+
                             </div>
                        </div>
                    </div>
+               </div>
+               <div id="wrap" class="oe_structure"></div>
            </t>
+
        </template>
 
 
@@ -120,8 +129,6 @@
                 </div>
             </t>
        </template>
-
-
 
        <!-- Menu Item to link to our new page -->
        <record id="hello_page_menu" model="website.menu">

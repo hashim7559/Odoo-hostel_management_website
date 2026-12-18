@@ -8,10 +8,12 @@
     'depends': ['website','hostel_management'],
     'data': [
         'views/templates.xml',
+        'views/snippets/available_room_template.xml',
     ],
     'assets': {
         'web.assets_frontend': [
             'hostel_management_website/static/src/js/website.js',
+            'hostel_management_website/static/src/xml/available_room_content.xml',
 
         ],
     }
