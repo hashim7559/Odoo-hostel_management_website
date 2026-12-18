@@ -5,10 +5,7 @@
 
        <template id="student_registration" name="Student Registration">
            <t t-call="website.layout">
-<!--               <div id="wrap" class="oe_structure">-->
-<!--                   <section class="container py-5">-->
                    <div class="container p-5 my-5 border    ">
-
                        <div class="row">
                            <div class="col-12 col-lg-6 order-lg-0" style="order: 1;">
                                 <h1 class="h2-fs">Student Registration</h1>
@@ -16,7 +13,6 @@
                                     Book your slot in ower hostel we have plenty of rooms.
                                 </p>
                                <form action = "/student_registration/submit"  class="demo-class" method="POST">
-<!--                               <form class="demo-class" method="POST">-->
                                    <div class="form-group col-12">
                                        <div class="row">
                                            <label class="col-form-label col-sm-auto" style="width: 200px;" for="name">
@@ -48,18 +44,17 @@
                                            </div>
                                        </div>
                                        </t>
-
                                    </div>
                                    <div class="form-group col-12">
                                        <div class="row">
                                            <label class="col-form-label col-sm-auto" style="width: 200px;" for="room">
-                                               Rooms
+                                               Rooms<span class="text-danger">*</span>
                                            </label>
                                            <div class="col-sm">
                                            <select id="room" class="form-control demo-op" name="room" required="1">
-                                               <option class="op" value="select">Select Room</option>
+<!--                                               <option class="op" value="select">Select Room</option>-->
                                                <t t-foreach="rooms" t-as="room">
-                                                   <option class="op" t-att-value="room.id" t-att-selected="room.id == old_room">
+                                                   <option class="op" t-att-value="room.id" t-att-selected="room.id == int(old_room)">
                                                        <t t-out="room.room_number"/>
                                                    </option>
                                                </t>
@@ -93,14 +88,6 @@
                                            </div>
                                        </div>
                                    </div>
-
-
-
-
-
-
-
-
                                    <br/>
                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                    <div class="form-group col-12 ">
@@ -112,20 +99,24 @@
                                </form>
                            </div>
                            <div class="col-12 col-lg-5 offset-lg-1 pt0 pb32 order-lg-0" style="order: 0;">
-                                <img src="/web/image/website.s_form_aside_default_image" class="img img-fluid rounded" alt="" loading="lazy" style=""/>
+                                <img src="/hostel_management_website/static/hostel-management-layout.png" class="img img-fluid rounded" alt="" loading="lazy" style=""/>
                             </div>
                        </div>
                    </div>
-<!--                   </section>-->
-<!--               </div>-->
            </t>
        </template>
 
+
        <template id="thankyou_pge" name="Thank you">
             <t t-call="website.layout">
-                Thank you!
                 <div class="col-12 text-center mt-5">
                     <h1>Thank you for chose us.</h1>
+                    <p class="lead">
+                        Dear <strong t-out="student.name"/> you registration number<br/>
+                        <strong t-out="student.student_id"/>.
+                        <t t-if="student.room_id"> And your room number is <strong t-out="student.room_id.room_number"/>.</t>
+                    </p>
+                    <a href="/">Go to Homepage</a>
                 </div>
             </t>
        </template>
@@ -141,3 +132,5 @@
        </record>
    </data>
 </odoo>
+
+

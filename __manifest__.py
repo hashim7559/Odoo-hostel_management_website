@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 
 {
     'name': 'Hostel Management Website',
@@ -6,7 +7,6 @@
     'sequence': 1,
     'depends': ['website','hostel_management'],
     'data': [
-        # 'security/ir.access.csv',
         'views/templates.xml',
     ],
     'assets': {
