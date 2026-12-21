@@ -1,51 +1,30 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-    <template id="room_template_available" name="Room Available">
-        <section class="categories_section">
-            <div class="container">
-                <div class ="alert alert-danger">
-                    <p>demo data</p>
-                </div>
-            </div>
-        </section>
-    </template>
-    <template id="room_template_available_carousel" name="Room Available carousel">
-        <section class="categories_section">
-        <div id="carouselExampleDark" class="carousel carousel-dark slide" data-bs-ride="carousel">
-  <div class="carousel-inner">
-    <div class="carousel-item active" data-bs-interval="2000">
-      <a href="/"><img src="/hostel_management_website/static/hostel-management-layout.jpg" style="width: 24%;" alt=""/></a>
-      <img src="/hostel_management_website/static/hostel-management-layout.jpg" style="width: 24%;" alt=""/>
-      <img src="/hostel_management_website/static/hostel-management-layout.jpg" style="width: 24%;" alt=""/>
-      <img src="/hostel_management_website/static/hostel-management-layout.jpg" style="width: 24%;" alt=""/>
-    </div>
-    <div class="carousel-item" data-bs-interval="2000">
-      <img src="/hostel_management_website/static/hostel.png" style="width: 24%;" alt=""/>
-      <img src="/hostel_management_website/static/hostel.png" style="width: 24%;" alt=""/>
-      <img src="/hostel_management_website/static/hostel.png" style="width: 24%;" alt=""/>
-      <img src="/hostel_management_website/static/hostel.png" style="width: 24%;" alt=""/>
-    </div>
-  </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
-  </button>
-</div>
-        </section>
-    </template>
+     <template id="available_template_room" name="Available Room">
+         <section class="room_section">
+             <div class="container">
+                 <div class="alert alert-info">
+                     <h6>
+                         please save for fetching the data
+                     </h6>
+                 </div>
+             </div>
+         </section>
+     </template>
     <template id="room_available_snippet" inherit_id="website.snippets"
-              name="Room available snippet">
+              name="Room Available Snippet">
         <xpath expr="//snippets[@id='snippet_groups']" position="inside">
-            <t t-snippet="hostel_management_website.room_template_available"
-              t-thumbnail="/hostel_management_website/static/hostel-management-layout.png"/>
+            <t t-snippet="hostel_management_website.available_template_room"/>
         </xpath>
         <xpath expr="//snippets[@id='snippet_structure']" position="inside">
-           <t t-snippet="hostel_management_website.room_template_available"/>
-           <t t-snippet="hostel_management_website.room_template_available_carousel"/>
-       </xpath>
+            <t t-snippet="hostel_management_website.available_template_room"/>
+        </xpath>
+    </template>
+
+    <template id="available_room" name="Room">
+        <t t-call="website.layout">
+            <h1>room!</h1>
+            <t t-out="room_number"/>
+        </t>
     </template>
 </odoo>
