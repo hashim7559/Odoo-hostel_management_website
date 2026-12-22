@@ -23,8 +23,65 @@
 
     <template id="available_room" name="Room">
         <t t-call="website.layout">
-            <h1>room!</h1>
-            <t t-out="room_number"/>
+            <div class="container p-5 my-5 border">
+                <div class="row">
+                    <div class="col-12 col-lg-6 order-lg-0" style="order: 1;">
+                        <h1>Room Details</h1>
+                        <p class="lead text-muted">
+                            This page describes the details about the room.
+                        </p>
+                        <br/>
+                        <br/>
+                        <div class="row">
+                            <div class="col-sm-auto" style="width: 200px;">
+                                Room Number:
+                            </div>
+                            <div class="col-sm">
+                                <t t-out="room[0]['room_number']"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <div class="row">
+                            <div class="col-sm-auto" style="width: 200px;">
+                                Room Type:
+                            </div>
+                            <div class="col-sm">
+                                <t t-out="room[0]['room_type']"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <div class="row">
+                            <div class="col-sm-auto" style="width: 200px;">
+                                Room Status:
+                            </div>
+                            <div class="col-sm">
+                                <t t-out="room[0]['room_status']"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <div class="row">
+                            <div class="col-sm-auto" style="width: 200px;">
+                                Room Rent:
+                            </div>
+                            <div class="col-sm">
+                                <t t-out="room[0]['total_rent']"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <div class="form-group col-12 ">
+                           <div class=" mb-0 py-2 col-12 text-end" >
+                               <a href="/student_registration/" class="btn btn-outline-primary ">Back to Home</a>
+                           </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-5 offset-lg-1 pt0 pb32 order-lg-0" style="order: 0;">
+                        <t t-foreach="files" t-as="file">
+                            <img t-attf-src="data:{{file.mimetype}};base64,{{file.raw.to_base64()}}" class="img-fluid m-1 rounded border border-primary" style="width: 47%;"/>
+                        </t>
+                    </div>
+                </div>
+            </div>
         </t>
     </template>
 </odoo>
+

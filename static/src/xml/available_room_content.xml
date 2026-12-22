@@ -3,15 +3,15 @@
 <templates xml:space="preserve">
     <t t-name="hostel_management_website.room_data">
         <section class="room_section">
-            <div id="carouselExampleDark" class="carousel carousel-dark slide" data-bs-ride="carousel">
+            <div t-attf-id="carousel{{ uniq }}" class="carousel carousel-dark slide" data-bs-ride="carousel">
   <div class="carousel-inner">
 
     <div class="carousel-item active" data-bs-interval="2000">
         <t t-foreach="[0,1,2,3]" t-as="i" t-key="i.id">
             <t t-if="result.rooms[i]">
                <a t-attf-href="/available_room/{{ result.rooms[i].id }}">
-                   <img src="/hostel_management_website/static/hostel-management-layout.jpg"
-                        style="width: 24%;" alt=""/>
+                    <img src="/hostel_management_website/static/hostel-management-layout.png"
+                          alt="" class="p-1 w-25 rounded-4"/>
                </a>
             </t>
         </t>
@@ -20,19 +20,19 @@
         <t t-foreach="[4,5,6,7]" t-as="i" t-key="i.id">
             <t t-if="result.rooms[i]">
                 <a t-attf-href="/available_room/{{ result.rooms[i].id }}">
-                    <img src="/hostel_management_website/static/hostel.png"
-                         style="width: 24%;" alt=""/>
+                    <img src="/hostel_management_website/static/hostel-management-layout.png"
+                          alt="" class="p-1 w-25 rounded-4"/>
                 </a>
             </t>
         </t>
     </div>
   </div>
 
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+  <button class="carousel-control-prev" type="button" t-attf-data-bs-target="#carousel{{ uniq }}" data-bs-slide="prev">
     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
     <span class="visually-hidden">Previous</span>
   </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+  <button class="carousel-control-next" type="button" t-attf-data-bs-target="#carousel{{ uniq }}" data-bs-slide="next">
     <span class="carousel-control-next-icon" aria-hidden="true"></span>
     <span class="visually-hidden">Next</span>
   </button>

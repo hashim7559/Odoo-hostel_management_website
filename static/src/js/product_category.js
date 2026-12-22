@@ -11,7 +11,10 @@ export class RoomAvailable extends Interaction {
        const result = await rpc('/get_available_room', {});
        console.log(result)
        if(result){
-           this.el.replaceChildren(renderToElement('hostel_management_website.room_data', {result: result}))
+           const uniq = luxon.DateTime.now().ts
+           console.log(uniq)
+           const demo = renderToElement('hostel_management_website.room_data', {'result': result,'uniq':uniq});
+           this.el.replaceChildren(demo)
        }
    }
 
