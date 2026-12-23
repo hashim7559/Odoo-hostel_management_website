@@ -70,7 +70,8 @@
                         <br/>
                         <div class="form-group col-12 ">
                            <div class=" mb-0 py-2 col-12 text-end" >
-                               <a href="/student_registration/" class="btn btn-outline-primary ">Back to Home</a>
+                               <a href="/student_registration/" class="btn btn-outline-secondary ">Back to Home</a>
+                               <a t-attf-href="/student_registration/room_selected/{{room[0]['id']}}" class="btn btn-outline-primary ">Select Room</a>
                            </div>
                         </div>
                     </div>

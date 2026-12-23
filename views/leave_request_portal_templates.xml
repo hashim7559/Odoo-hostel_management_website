@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<template id="portal_my_leave_request" name="My Leave requests">
+<t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
+<!--    <t t-set="leaves" t-value="leaves"/>-->
+<t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="leaves"/>
+        <t t-out="leaves"/>
+        <t t-if="not leaves">
+            <p class="alert alert-warning">There are currently no leaves for your account.</p>
+        </t>
+        <t t-if="leaves" t-call="portal.portal_table">
+            <thead>
+                <tr class="active">
+                    <th name="leave_type">Leave Type</th>
+                    <th name="from_date">Date From</th>
+                    <th name="to_date">Date To</th>
+                    <th name="status">Leave Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="leaves" t-as="leave">
+                    <tr>
+                    <td t-attf-id="{{leave.id}}-leave_type"><t t-out="leave.leave_type"/></td>
+                    <td t-attf-id="{{leave.id}}-from_date"><t t-out="leave.from_date"/></td>
+                    <td t-attf-id="{{leave.id}}-to_date"><t t-out="leave.to_date"/></td>
+                    <td t-attf-id="{{leave.id}}-leave_status">
+                        <span t-if="leave.status == 'new'" class="badge rounded-pill text-bg-info">
+                                    <i class="oi oi-fw" data-icon="schedule" aria-label="Opened" title="Opened" role="img"/>
+                                    <span class="d-none d-md-inline"> New</span>
+                        </span>
+                        <span t-elif="leave.status == 'approved'" class="badge rounded-pill text-bg-success">
+                                    <i class="oi oi-fw" data-icon="check" aria-label="Reversed" title="Reversed" role="img"/>
+                                    <span class="d-none d-md-inline"> Approved</span>
+                        </span>
+                        <span t-elif="leave.status == 'rejected'" class="badge rounded-pill text-bg-success">
+                                    <i class="oi oi-fw" data-icon="close" aria-label="Cancelled" title="Cancelled" role="img"/>
+                                    <span class="d-none d-md-inline"> Rejected</span>
+                        </span>
+
+                    </td>
+                    </tr>
+                </t>
+            </tbody>
+        </t>
+</t>
+
+</template>
+</odoo>

@@ -9,6 +9,8 @@
     'data': [
         'views/templates.xml',
         'views/snippets/available_room_template.xml',
+        'data/portal_entry_data.xml',
+        'views/leave_request_portal_templates.xml',
     ],
     'assets': {
         'web.assets_frontend': [
