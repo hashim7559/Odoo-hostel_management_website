@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-<record id="portal_leave_request" model="portal.entry">
-    <field name="name">Your leave requests</field>
-    <field name="description">You can see all your leave requests created.</field>
-    <field name="url">/my/leaves</field>
-<!--    <field name="image" type="bytes" file="hostel_management_website/static/bill.svg"/>-->
-    <field name="sequence" eval="1"/>
-    <field name="is_config_card" eval="True"/>
-</record>
-    </odoo>
+    <record id="portal_leave_request" model="portal.entry">
+        <field name="name">Your leave requests</field>
+        <field name="description">You can see all your leave requests created.</field>
+        <field name="url">/my/leaves</field>
+        <field name="image" type="bytes" file="hostel_management_website/static/src/img/bank.svg"/>
+        <field name="sequence" eval="1"/>
+        <field name="is_config_card" eval="True"/>
+    </record>
+</odoo>
